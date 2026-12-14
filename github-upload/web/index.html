@@ -1026,7 +1026,7 @@ function renderDrawer(r) {
     head.innerHTML = `
       <p class="eyebrow"><span class="sw" style="background:${TIER[t].color}"></span>${esc(TIER[t].long)}${state.ui.solar.reading === "cluster" ? " · as a cluster" : ""}</p>
       <h2>Site ${esc(r.site_id)}</h2>
-      <div class="sub">${r.parcel_id === "unparceled" ? "Not on an Assessor parcel (e.g. right-of-way)" : SHOW_PARCEL_ID ? `Parcel ${esc(r.parcel_id)}` : "On an Assessor parcel"} · Cluster ${esc(r.cluster_id)}</div>
+      <div class="sub">${r.parcel_id === "unparceled" || r.on_assessor_parcel === false ? "Not on an Assessor parcel (e.g. right-of-way)" : SHOW_PARCEL_ID ? `Parcel ${esc(r.parcel_id)}` : "On an Assessor parcel"} · Cluster ${esc(r.cluster_id)}</div>
       <button class="close" type="button" aria-label="Close details">×</button>`;
     body.innerHTML = `
       <div class="kv">
