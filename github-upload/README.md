@@ -44,13 +44,16 @@ Solarmapping/
     build_projects.py      the portal's CPRA projects mode
     projects/              CPRA loading and public export
     build_demo_site.py     stand-alone CPRA-only demo build
+  index.html               redirects to web/ (GitHub Pages entry point)
   web/
     index.html             MapLibre portal prototype
+    *_public.*, projects/  the portal's data layers
   tests/                   pytest checks against the ordinance rules and the public export
 ```
 
-Input data (`data/raw/`), pipeline outputs (`data/out/`) and the generated
-web layers (`web/*_public.*`, `web/projects/`) are not in this repository.
+Input data (`data/raw/`) and pipeline outputs (`data/out/`) are not in this
+repository. The portal's generated web layers (`web/*_public.*`,
+`web/projects/`) are, so the map runs straight from GitHub Pages.
 
 ## Setup
 
@@ -79,6 +82,8 @@ The tests read whatever's currently in `data/out/` and `web/`, so rerun the
 pipeline first after any change.
 
 ## Viewing the map
+
+On GitHub Pages, the repository root redirects to `web/`. Locally:
 
 ```bash
 python -m http.server 8420 --directory web

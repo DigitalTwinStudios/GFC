@@ -1,0 +1,132 @@
+{
+  "mode": "solar",
+  "template": "screening",
+  "published": false,
+  "eyebrow": "Iberia Parish \u00b7 solar screening",
+  "title": "Where Chapter 120 appears to allow solar",
+  "lede": "741 candidate sites on unincorporated, industrial-zoned land in Iberia Parish after the ordinance's structure and waterway setbacks.",
+  "disclaimer": "Screening tool, not a legal determination.",
+  "as_of": {
+    "run_date": "2026-11-11",
+    "git_sha": "b80ef06",
+    "git_dirty": true
+  },
+  "kpis": [
+    {
+      "key": "site_acres",
+      "label": "acres in candidate sites",
+      "value": 3996.9
+    },
+    {
+      "key": "sites",
+      "label": "candidate sites",
+      "value": 741
+    },
+    {
+      "key": "sites_50",
+      "label": "sites \u2265 50 ac (per parcel)*",
+      "value": 9
+    },
+    {
+      "key": "clusters_50",
+      "label": "clusters \u2265 50 ac (per project)*",
+      "value": 15,
+      "detail_acres": 1918.0
+    }
+  ],
+  "kpi_note": "* Two readings of the 50-acre minimum. The parish hasn't said which applies.",
+  "facets": {
+    "tier": {
+      "below parish minimum": 732,
+      "parish minimum plus state permit": 7,
+      "meets parish minimum": 2
+    }
+  },
+  "thresholds": {
+    "parish_minimum_acres": 50,
+    "state_permit_acres": 75
+  },
+  "rules": [
+    {
+      "key": "industrial_zoning",
+      "kind": "exclusion",
+      "clause": "Sec. 120-1(f)(4)(b)",
+      "text": "Solar power plants must be on industrial-zoned land (I-1/I-2)."
+    },
+    {
+      "key": "setback_pre",
+      "kind": "exclusion",
+      "clause": "Sec. 120-1(f)(4)(b)",
+      "value": 300,
+      "unit": "ft",
+      "text": "Land zoned industrial before the ordinance (7/23/2025) keeps the state's 300-ft setback from occupied structures.",
+      "regime": "pre-ordinance industrial (300 ft state setback)"
+    },
+    {
+      "key": "setback_post",
+      "kind": "exclusion",
+      "clause": "Sec. 120-1(f)(4)(b)",
+      "value": 0.5,
+      "unit": "mi",
+      "text": "Land zoned industrial after the ordinance owes a half-mile setback from occupied structures.",
+      "regime": "post-ordinance industrial (half-mile local setback)"
+    },
+    {
+      "key": "waterway_setback",
+      "kind": "exclusion",
+      "clause": "Sec. 120-1(f)(4)(c)",
+      "value": 50,
+      "unit": "ft",
+      "text": "50-ft setback from natural or navigable waterways."
+    },
+    {
+      "key": "parish_minimum",
+      "kind": "tier",
+      "clause": "Sec. 120-1(f)(1)",
+      "value": 50,
+      "unit": "ac",
+      "text": "Parish minimum site size of 50 acres.",
+      "question": "brief-2"
+    },
+    {
+      "key": "state_permit",
+      "kind": "tier",
+      "clause": "Act 279 Sec. 1143",
+      "value": 75,
+      "unit": "ac",
+      "text": "75 acres or more needs a state permit."
+    },
+    {
+      "key": "airport_review",
+      "kind": "flag",
+      "clause": "Sec. 120-1(e)(9)/(f)(17)",
+      "value": 5,
+      "unit": "nm",
+      "text": "Within 5 nm of an FAA-regulated airport: glare-hazard report, height review and 90-day notice.",
+      "question": "q9-airport"
+    }
+  ],
+  "airport_readings": [
+    {
+      "key": "all_faa",
+      "label": "All FAA landing facilities, helipads included",
+      "dist_field": "dist_nearest_airport_nm",
+      "within_field": "within_5nm_airport",
+      "sites_within": 739
+    },
+    {
+      "key": "airports",
+      "label": "Airports, public or private (no helipads)",
+      "dist_field": "dist_nearest_airport_ad_nm",
+      "within_field": "within_5nm_airport_ad",
+      "sites_within": 648
+    },
+    {
+      "key": "public",
+      "label": "Public-use airports only",
+      "dist_field": "dist_nearest_public_airport_nm",
+      "within_field": "within_5nm_public_airport",
+      "sites_within": 416
+    }
+  ]
+}
